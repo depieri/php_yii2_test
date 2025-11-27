@@ -14,7 +14,8 @@ $config = [
     'components' => [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-            'cookieValidationKey' => '',
+            // Random string used to sign cookies; change if you suspect key leakage.
+            'cookieValidationKey' => 'kZpEDr9q2cnXN1YyJVvjE0LGyKUz0X7p',
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
