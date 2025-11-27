@@ -1,53 +1,36 @@
 <?php
-
 /** @var yii\web\View $this */
 
-$this->title = 'My Yii Application';
+// Define o título da página no layout.
+// Conteúdo de retorno: string 'Dashboard'.
+$this->title = 'Dashboard';
 ?>
+
 <div class="site-index">
+    <div class="jumbotron">
+        <!-- Título simples da página, sem conteúdo adicional.
+             Não há retorno aqui; apenas saída de HTML para o navegador. -->
+        <h1>Bem-vindo!</h1>
 
-    <div class="jumbotron text-center bg-transparent mt-5 mb-5">
-        <h1 class="display-4">Congratulations!</h1>
+        <!-- Parágrafo explicando que esta é a tela vazia pós-login.
+             Apenas gera HTML, sem retorno de valor. -->
+        <p class="lead">
+            Você está logado. Use o link abaixo para criar um produto.
+        </p>
 
-        <p class="lead">You have successfully created your Yii-powered application.</p>
-
-        <p><a class="btn btn-lg btn-success" href="https://www.yiiframework.com">Get started with Yii</a></p>
-    </div>
-
-    <div class="body-content">
-
-        <div class="row">
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/doc/">Yii Documentation &raquo;</a></p>
-            </div>
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/forum/">Yii Forum &raquo;</a></p>
-            </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/extensions/">Yii Extensions &raquo;</a></p>
-            </div>
-        </div>
-
+        <!-- Link para a rota 'product/create'. Quando clicado, o navegador
+             fará uma requisição HTTP GET para /index.php?r=product/create
+             (ou URL amigável equivalente).
+             O conteúdo exibido aqui é um elemento <a> com o texto 'Create product'. -->
+        <p>
+            <?= \yii\helpers\Html::a(
+                // Primeiro parâmetro: texto do link. Conteúdo de retorno: string 'Create product'.
+                'Crie um produto',
+                // Segundo parâmetro: rota. Conteúdo de retorno: array ['product/create'].
+                ['product/create'],
+                // Terceiro parâmetro: opções HTML. Conteúdo de retorno: array ['class' => 'btn btn-primary'].
+                ['class' => 'btn btn-primary']
+            ) ?>
+        </p>
     </div>
 </div>
