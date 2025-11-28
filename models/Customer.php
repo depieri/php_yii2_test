@@ -109,4 +109,17 @@ class Customer extends ActiveRecord
         // Conteúdo de retorno: inteiro com a idade.
         return $diff->y;
     }
+    // Caminho: models/Customer.php
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->delete('customer_list_with_persons');
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function afterDelete()
+    {
+        Yii::$app->cache->delete('customer_list_with_persons');
+        return parent::afterDelete();
+    }
 }

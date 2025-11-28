@@ -79,4 +79,16 @@ class CustomerPerson extends ActiveRecord
         // Conteúdo de retorno: ActiveQuery.
         return $this->hasOne(Person::class, ['id' => 'person_id']);
     }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->delete('customer_list_with_persons');
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function afterDelete()
+    {
+        Yii::$app->cache->delete('customer_list_with_persons');
+        return parent::afterDelete();
+    }
 }
