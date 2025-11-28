@@ -1,3 +1,14 @@
+# Exercise 4 – Conceitual
+
+Considerando a listagem de clientes e das pessoas relacionadas em um cenário com muitos registros, eu tomaria as seguintes medidas para melhorar a performance da consulta:
+
+- **Criar índices** nas colunas usadas nos JOINs e filtros (por exemplo: `customer_person.customer_id`, `customer_person.person_id`, `customer.id`) para reduzir o custo de leitura e junção das tabelas.
+- **Paginar o resultado** ao invés de trazer todos os clientes de uma vez, usando `LIMIT/OFFSET` ou `ActiveDataProvider` no Yii2, carregando apenas uma página por vez.
+- **Aplicar cache** (no Yii2 ou diretamente no banco) para evitar reexecutar repetidamente a mesma consulta quando os dados mudam pouco.
+
+---
+
+
 <p align="center">
     <a href="https://github.com/yiisoft" target="_blank">
         <img src="https://avatars0.githubusercontent.com/u/993323" height="100px">
